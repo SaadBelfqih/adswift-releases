@@ -6,77 +6,113 @@
     <description>Most recent update for ADSwift.</description>
     <language>en</language>
     <item>
-      <title>Version 3.0.0</title>
-      <pubDate>Thu, 19 Nov 2026 17:17:31 +0000</pubDate>
-      <sparkle:version>26</sparkle:version>
-      <sparkle:shortVersionString>3.0.0</sparkle:shortVersionString>
+      <title>Version 3.1.0</title>
+      <pubDate>Wed, 09 Dec 2026 10:39:03 +0000</pubDate>
+      <sparkle:version>27</sparkle:version>
+      <sparkle:shortVersionString>3.1.0</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <sparkle:criticalUpdate sparkle:version="26"></sparkle:criticalUpdate>
+      <sparkle:criticalUpdate sparkle:version="27"></sparkle:criticalUpdate>
       <sparkle:releaseNotesLink>https://saadbelfqih.github.io/adswift-releases/release_notes.html</sparkle:releaseNotesLink>
       <description><![CDATA[<blockquote>
-<p><strong>Apple is retiring the Apple Ads API that ADSwift uses today
-on 26 January 2027.</strong> This update adds support for the new one.
-It’s off for now, so nothing changes until you choose to try it. You can
-switch back at any time, and your data and history stay as they are.</p>
+<p><strong>A new way to create campaigns.</strong> Apple’s own form
+builds one campaign at a time, over two long pages, with the name and
+budget left blank. ADSwift 3.1 does it in one sheet: everything is
+filled in for you, checked before it’s sent, and created paused, with an
+undo right after.</p>
 </blockquote>
 <h3 id="added">Added</h3>
 <ul>
-<li><strong>A switch for the new Apple Ads API (beta).</strong> It’s in
-the Apple Ads status menu at the bottom of the window and in Settings →
-General. Turn it on to try the new API before it becomes the only
-one.</li>
-<li><strong>An “All ad positions” impression share column.</strong> With
-the new API, impression share shows exact percentages and your rank,
-both for the top of search results and across all ad positions.</li>
-<li><strong>See why a campaign is Limited or On Hold.</strong> With the
-new Apple Ads API, a small button next to the status shows Apple’s
-reasons — which countries are affected and what to do about each — for
-campaigns, ad groups and ads. Limited and On Hold now also have
-different colours.</li>
-<li><strong>Notes on campaigns, ad groups, keywords and negative
-keywords.</strong> Right-click and choose Add Note. A note icon next to
-the name shows which items have notes; hover it to read the latest, or
-click it to see them all. Notes also appear in each item’s detail
-panel.</li>
+<li><strong>New Campaign: one sheet instead of Apple’s long
+form.</strong> Six steps (App, Placement, Countries, Budget, Ad group,
+Review), every one clickable, with a live plan beside them showing
+exactly what will be created. The name, daily budget and bid are filled
+in for you (the bid from each country’s benchmark), and campaigns start
+paused so nothing spends until you’re ready.</li>
+<li><strong>Several placements and countries in one go.</strong> Tick
+Search Results and Search Tab, pick your countries, and each becomes its
+own campaign, or tick “Separate campaign for each country” to give every
+country its own budget, bid and results.</li>
+<li><strong>Eligibility checked before anything is sent.</strong> Review
+shows, country by country, whether your app can run in each placement,
+so a campaign isn’t refused halfway through.</li>
+<li><strong>Undo right after creating.</strong> If something’s wrong,
+one button deletes only what the sheet just created, after you confirm.
+A receipt lists every campaign, ad group, keyword and ad it made.</li>
+<li><strong>Exact or Broad, keyword by keyword.</strong> Paste a list
+and every keyword becomes a chip with its own match type and bid; click
+the tag to switch it. Search Match explains in plain words what your
+list does on its own and what Apple adds on top.</li>
+<li><strong>Ad schedule</strong> for Search Results campaigns with
+manual bids: choose a preset or paint the hours and days your ads
+run.</li>
+<li><strong>Audience, product page and Today tab rules built
+in.</strong> Set customer type, age, gender and devices; pick a custom
+product page with its screenshots, and see whether it’s localized for
+every country you chose. The Today tab only offers custom product pages,
+as Apple requires.</li>
+<li><strong>Import keywords from a CSV file or a pasted list,</strong>
+with a preview of duplicates, invalid rows and conflicts with your
+negatives before anything is added.</li>
+<li><strong>Duplicate a campaign to other countries,</strong> created
+paused, with a receipt of what was copied.</li>
+<li><strong>Shared negative keyword lists</strong> you can apply to
+several campaigns or ad groups.</li>
+<li><strong>Pause everything</strong> for an account or an app in one
+step, with a record of what was paused so you can resume exactly those
+campaigns. It’s free on every plan.</li>
+<li><strong>Guided launch from the CLI, for you or your AI
+agent.</strong> <code>adswift guided launch</code> plans a full launch
+(campaigns, ad groups, keywords) and <code>--dry-run</code> shows the
+plan before anything is created. Any agent that can run a terminal, like
+Claude Code or Codex, can drive it.</li>
 </ul>
 <h3 id="improved">Improved</h3>
 <ul>
-<li><strong>Faster navigation.</strong> Going back is quicker, the
-campaign list keeps its place and revenue when you return, and opening a
-campaign no longer reloads every campaign. With the new API switched on,
-ad group and keyword numbers are ready the moment you open a campaign or
-ad group, instead of about a second later.</li>
+<li><strong>Money fields understand your number format.</strong> Amounts
+like “1,50” or “1.000” are read the way your Mac’s region writes them,
+and the field shows the exact amount that will be sent.</li>
+<li><strong>Ad groups are named after their audience</strong> (“New
+users · Women · iPhone”), unless you type your own name.</li>
+<li><strong>Hide Names now covers New Campaign too,</strong> so
+screenshots of the sheet don’t show your app or account names.</li>
+<li><strong>The Campaign Map shows your past spend even for campaigns
+that are paused now.</strong> It used to show only enabled campaigns, so
+a past date range could look empty. When the map has nothing to show, it
+now says why, with a button to show all statuses.</li>
+<li><strong>The Campaign Map’s Custom range uses the same calendar
+picker as the rest of the app.</strong></li>
 </ul>
 <h3 id="fixed">Fixed</h3>
 <ul>
-<li><strong>Deleted keywords no longer come back after a
-refresh.</strong></li>
-<li><strong>Ad groups on accounts that Apple moved to bid strategies
-work again.</strong> Creating an ad group or changing its bid was
-refused with “defaultBidAmount must be set to 0”, and these ad groups
-showed no bid.</li>
-<li><strong>Spend no longer shows $0 when it couldn’t be
-loaded.</strong> The menu bar now says the figure is unavailable
-instead.</li>
-<li><strong>Tables no longer draw their loading bars over the column
-headings.</strong></li>
-<li><strong>Double-clicking a row no longer opens it twice</strong>, so
-Back takes you where you expect.</li>
-<li><strong>The Promote screen no longer draws its ad group list over
-everything else.</strong> With more than a few ad groups, the list
-spilled out over the destination options, the search field, the bids and
-the “Negate at source” toggle. It now stays in its own box and
-scrolls.</li>
-<li><strong>Duplicating a Maximize Conversions campaign no longer
-renames its automatic ad group.</strong> The copy’s automatic ad group
-was always called “Automatic Ad Group”, whatever the original’s was
-called. It now keeps the original’s name, and new Maximize Conversions
-campaigns name it “Automated”, as Apple Ads does.</li>
+<li><strong>New API: Product Pages campaigns can be created
+again.</strong> New Campaign, Guided Launch and the classic form sent
+the placement under the old API’s name, so the app refused it before
+reaching Apple.</li>
+<li><strong>New API: the ad group form now stops you adding an ad to a
+Product Pages campaign.</strong> Apple doesn’t allow ads there. The
+check compared the wrong placement name, so it never caught it.</li>
+<li><strong>Guided Launch can be closed again, and explains budgets
+correctly.</strong> Cancel and Back now appear at the bottom of the
+sheet. The budget step shows each market’s average daily budget and the
+most it can spend in a month (daily budget × 30.4), since Apple spends
+the daily budget as a monthly average. “Undo” is now “Delete N created
+campaigns…” with a confirmation that names them.</li>
+<li><strong>The CLI’s <code>guided launch</code> no longer fails with
+“–adam-id is required”</strong> when you pass it.</li>
+<li><strong>The free plan now consistently limits ADSwift to one app
+across all accounts and campaign groups.</strong></li>
+<li><strong>Re-entering a licence key can no longer activate it
+twice.</strong></li>
+<li><strong>Profit now shows when you’ve spent nothing in the selected
+dates.</strong> If your campaigns were paused but revenue kept coming in
+from renewals, the Profit and Net Profit cards showed “—”. They now show
+the revenue as profit. ROAS still shows “—”, since it can’t be
+calculated without spend.</li>
 </ul>]]></description>
-      <enclosure url="https://github.com/SaadBelfqih/adswift-releases/releases/download/26/ADSwift.dmg"
+      <enclosure url="https://github.com/SaadBelfqih/adswift-releases/releases/download/27/ADSwift.dmg"
                  type="application/octet-stream"
-                 sparkle:edSignature="oXhm0+C43utXcJlC9i3uXp/qY3qkGSuy9Nnak8vhhrWmLAutjS0VcNGbEfHQV0vs+MAEQ+wkyLxr/fQgGSuHDg=="
-                 length="27365031"/>
+                 sparkle:edSignature="mnvfEi8XafiaFVmSeYXDx8LBC+Y0Y+1J8LAOszRWLGevValfeDGbiWpozGLlCCb0BPC2CygE0fPs5zgwhcyRCA=="
+                 length="31182239"/>
     </item>
   </channel>
 </rss>

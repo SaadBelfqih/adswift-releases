@@ -6,21 +6,98 @@
     <description>Most recent update for ADSwift.</description>
     <language>en</language>
     <item>
-      <title>Version 3.1.1</title>
-      <pubDate>Wed, 09 Dec 2026 11:39:59 +0000</pubDate>
-      <sparkle:version>28</sparkle:version>
-      <sparkle:shortVersionString>3.1.1</sparkle:shortVersionString>
+      <title>Version 3.1.2</title>
+      <pubDate>Thu, 24 Dec 2026 11:33:58 +0000</pubDate>
+      <sparkle:version>29</sparkle:version>
+      <sparkle:shortVersionString>3.1.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-      <sparkle:criticalUpdate sparkle:version="28"></sparkle:criticalUpdate>
+      <sparkle:criticalUpdate sparkle:version="29"></sparkle:criticalUpdate>
       <sparkle:releaseNotesLink>https://saadbelfqih.github.io/adswift-releases/release_notes.html</sparkle:releaseNotesLink>
-      <description><![CDATA[<h3 id="improved">Improved</h3>
+      <description><![CDATA[<blockquote>
+<p><strong>ADSwift now runs entirely on Apple’s new Ads API.</strong>
+Apple retires the old one on 26 January 2027. If you were still on it,
+ADSwift moves you automatically and syncs your campaigns in the
+background. You can keep working while it does.</p>
+</blockquote>
+<h3 id="changed">Changed</h3>
 <ul>
-<li><strong>Small improvements and fixes.</strong></li>
+<li><strong>There is no old API to switch back to.</strong> The app, the
+CLI and pinned campaigns from your other workspaces all use the new one.
+In the CLI, <code>--api v5</code> no longer works.</li>
+<li><strong>The CLI can turn things on, not just pause them.</strong>
+Add <code>--yolo</code>, for example
+<code>adswift campaigns update --id &lt;id&gt; --status enabled --yolo</code>.
+It works for ad groups and keywords too. Without <code>--yolo</code>,
+the CLI still refuses.</li>
+<li><strong>Clearer names for impression share.</strong> “Top of
+results” is now <strong>1st slot</strong>, and “All ad positions” is now
+<strong>All slots</strong>: your share of every ad slot together,
+including the 1st. If both show the same figure, the lower slots don’t
+change your share.</li>
+</ul>
+<h3 id="added">Added</h3>
+<ul>
+<li><strong>List every ad group and keyword from the CLI.</strong>
+<code>adswift adgroups list</code> shows each ad group’s status and
+default bid. <code>adswift keywords list</code> shows each keyword’s
+status, bid and match type. Both include the ones with no impressions,
+and so do CLI reports, which used to leave them out.</li>
+<li><strong>A Back button on the Keywords page,</strong> as on the other
+pages, so you can get back to the ad groups.</li>
+</ul>
+<h3 id="improved">Improved</h3>
+<ul>
+<li><strong>Guided launch is ready to go when you are.</strong> Its ad
+groups are now on inside the paused campaign, so turning on the campaign
+is all it takes. From the CLI, it also tells you when campaigns are
+paused and how to turn them on.</li>
+<li><strong>The ad group step of New Campaign is one column,</strong>
+with the ad preview right under the product page it shows.</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>The ad group and keyword tables no longer crash on macOS
+27.3.1.</strong></li>
+<li><strong>1st slot, Rank and Popularity now show for quieter
+keywords.</strong> Apple leaves out any term with fewer than 10
+impressions in the period you ask about, and ADSwift only asked about
+single days. It now asks about weeks too. Hover a value to see which day
+or week it covers.</li>
+<li><strong>Search Terms show 1st slot, Rank and Popularity
+again.</strong> These columns, and the details you get by clicking a
+value, stopped updating on the new API.</li>
+<li><strong>These figures load as soon as you switch account or
+workspace.</strong> They could stay empty for hours.</li>
+<li><strong>Search Tab campaigns that use your default product page now
+run.</strong> New Campaign created them without an ad, so Apple never
+showed them. If you already have one, open its ad group and add an ad
+with the default product page.</li>
+<li><strong>Changing a campaign’s countries works again.</strong> Apple
+refused the change for campaigns without state or city targeting.</li>
+<li><strong>Save errors in Edit Campaign now appear just above the Save
+button.</strong> With the country list open, a failed save showed
+nothing until you pressed Cancel.</li>
+<li><strong>State and city search works outside the US.</strong> It
+ignored the campaign’s country, so “London” found only US towns.</li>
+<li><strong>New Campaign stops you if a state or city is outside the
+campaign’s countries.</strong> It used to be dropped without a word, so
+the campaign targeted the whole country.</li>
+<li><strong>Age ranges that go up to 65 no longer fail.</strong> The
+highest limit Apple accepts is 64. Pick “65+” for no upper limit.</li>
+<li><strong>Product page previews show the right screenshots.</strong>
+The default page used the US App Store, which can hold an old set; it
+now uses the campaign’s own country. Custom pages now show your newest
+iPhone screenshots. Only the previews were wrong, not your ads.</li>
+<li><strong>New Ad no longer preselects a custom product page.</strong>
+It picked your oldest one. You now choose.</li>
+<li><strong>No more warning before you connect.</strong> A new install
+showed an orange Apple Ads API warning before you had added your
+account.</li>
 </ul>]]></description>
-      <enclosure url="https://github.com/SaadBelfqih/adswift-releases/releases/download/28/ADSwift.dmg"
+      <enclosure url="https://github.com/SaadBelfqih/adswift-releases/releases/download/29/ADSwift.dmg"
                  type="application/octet-stream"
-                 sparkle:edSignature="XRQaovL6y22M+RioBPyGZf5Z5pBkdsXStN4IBXho7kohUm+LoZN3WXrzkTs2paOsLLxSpYjafEVkaOKpnkF3AQ=="
-                 length="31163310"/>
+                 sparkle:edSignature="b6eaUzFviKqdb7WNeM2vt8/RGpL5dLP+P00rr+UAx/ZX3DsbiWyRJe3gJZyBbx1V/XD4WnNsv/Cg9itmOHymCg=="
+                 length="30697760"/>
     </item>
   </channel>
 </rss>
